@@ -1,9 +1,9 @@
 // app/login/page.tsx
 import Link from 'next/link'
 import LoginForm from './LoginForm'
-import { headers } from 'next/headers'
+import VerifyNotice from './VerifyNotice'
 
-export default async function LoginPage({ searchParams }: { searchParams?: { [key: string]: string } }) {
+export default function LoginPage() {
   return (
     <div className="min-h-svh w-full bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <div className="mx-auto flex min-h-svh max-w-md items-center px-6">
@@ -16,11 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams?: { [ke
           </div>
 
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            {searchParams?.verify ? (
-              <div className="mb-4 rounded-md border border-blue-300 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-                Please verify your email address before logging in.
-              </div>
-            ) : null}
+            <VerifyNotice />
             <LoginForm />
           </div>
 
